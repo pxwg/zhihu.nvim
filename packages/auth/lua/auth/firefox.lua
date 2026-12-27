@@ -32,7 +32,7 @@ function M.get_cookies_path()
     dir = fs.joinpath(PlatformDirs { appname = "Firefox" }:user_config_dir(), "Profiles")
   end
   local dirname = ""
-  for _, basename in ipairs { "%.default", "%.default-release" } do
+  for _, basename in ipairs { ".+%.default", ".+%.default-release" } do
     for name in fs.dir(dir) do
       if name:match(basename) then
         dirname = name

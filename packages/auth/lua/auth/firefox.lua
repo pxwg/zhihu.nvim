@@ -31,14 +31,16 @@ function M.get_cookies_path()
   if sysname ~= "Linux" then
     dir = fs.joinpath(PlatformDirs { appname = "Firefox" }:user_config_dir(), "Profiles")
   end
-  local basename = "%.default"
-  for name in fs.dir(dir) do
-    if name:match(basename) then
-      basename = name
-      break
+  local dirname = ""
+  for _, basename in ipairs { "%.default", "%.default-release" } do
+    for name in fs.dir(dir) do
+      if name:match(basename) then
+        dirname = name
+        break
+      end
     end
   end
-  return fs.joinpath(dir, basename, "cookies.sqlite")
+  return fs.joinpath(dir, dirname, "cookies.sqlite")
 end
 
 ---@param auth table?

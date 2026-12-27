@@ -62,7 +62,7 @@ setmetatable(M.Auth, {
 ---@param host string The host for which to retrieve cookies.
 ---@return table<string, string> cookies A table where keys are cookie names and values are cookie values for the specified host.
 function M.Auth:get_cookies(host)
-  local url = uri.uri_from_fname(self.path) .. "?immutable=1&mode=ro"
+  local url = uri.from_fname(self.path) .. "?immutable=1&mode=ro"
   local db = lsqlite3.open(url, lsqlite3.OPEN_READONLY + lsqlite3.OPEN_URI)
 
   local sql = M.sql:format(host)
